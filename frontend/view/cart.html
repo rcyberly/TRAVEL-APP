@@ -1,0 +1,96 @@
+<!-- frontend/view/cart.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart - Travel App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/public/css/cart.css">
+
+  <!-- Load reusable navbar -->
+  <script type="module">
+    import { loadNavbar } from "/public/js/navbar.js";
+    window.addEventListener("DOMContentLoaded", loadNavbar);
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Cart Container -->
+  <div class="container mx-auto p-6 flex-1">
+    <h1 class="text-2xl font-bold mb-4">🛒 Your Cart</h1>
+
+    <!-- Cart Items -->
+    <div id="cartItems" class="space-y-4">
+      <p class="text-gray-600">No trips added yet.</p>
+    </div>
+
+    <!-- Cart Total -->
+    <div class="mt-4 text-right">
+      <p class="text-lg font-semibold">Total: ₹<span id="cartTotal">0</span></p>
+    </div>
+
+    <!-- Checkout Button -->
+    <div class="mt-6 text-right">
+      <button id="checkoutBtn" class="bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700">
+        Proceed to Payment
+      </button>
+    </div>
+
+    <p id="cartStatus" class="mt-2 text-sm text-center"></p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4 mt-8">
+    <p class="text-sm">&copy; 2026 Travel App. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart Logic -->
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const container = document.getElementById("cartItems");
+      container.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p class='text-gray-600'>No trips added yet.</p>";
+      } else {
+        cart.forEach((item) => {
+          total += item.price * item.quantity;
+          const div = document.createElement("div");
+          div.className = "flex justify-between border-b py-2";
+          div.innerHTML = `
+            <span>Trip ID: ${item.tripId} (x${item.quantity})</span>
+            <span>₹${item.price * item.quantity}</span>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      document.getElementById("cartTotal").textContent = total;
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      if (cart.length === 0) {
+        document.getElementById("cartStatus").textContent = "❌ Cart is empty!";
+        return;
+      }
+      // TODO: integrate with backend booking API
+      document.getElementById("cartStatus").textContent = "✅ Checkout successful!";
+      localStorage.removeItem("cart");
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

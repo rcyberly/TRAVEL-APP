@@ -1,0 +1,50 @@
+/* customer-dashboard.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header h1 {
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+section {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+#availableTrips div {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+#cartTotal {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.status {
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.status.pending {
+    color: #f59e0b;
+}
+
+.status.confirmed {
+    color: #10b981;
+}
+
+.status.cancelled {
+    color: #ef4444;
+}

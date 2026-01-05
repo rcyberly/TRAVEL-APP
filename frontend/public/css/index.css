@@ -1,0 +1,28 @@
+/* Hero Section Styling */
+.hero {
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Card Hover Effects */
+#featuredTrips > div {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#featuredTrips > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Trip Image Aspect Ratio */
+#featuredTrips img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}

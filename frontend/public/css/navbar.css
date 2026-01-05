@@ -1,0 +1,66 @@
+/* navbar.css */
+
+/* Navbar container */
+nav {
+  background-color: #2563eb; /* Tailwind blue-600 */
+  color: white;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Greeting text */
+#navbarGreeting {
+  font-weight: 600;
+  color: #facc15; /* Tailwind yellow-400 */
+  font-size: 1rem;
+}
+
+/* Navbar links list */
+#navbarLinks {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar links */
+#navbarLinks a {
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out, border-bottom 0.2s ease-in-out;
+}
+
+#navbarLinks a:hover {
+  color: #facc15; /* yellow-400 */
+}
+
+/* Active link */
+#navbarLinks a.active {
+  border-bottom: 2px solid #facc15;
+  padding-bottom: 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  #navbarLinks {
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  #navbarLinks a {
+    display: block;
+    width: 100%;
+  }
+}

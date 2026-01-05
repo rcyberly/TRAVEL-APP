@@ -1,0 +1,54 @@
+<!-- Navbar -->
+<div id="navbar"></div>
+<!-- frontend/views/thankyou.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - TravelProject</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../public/css/thankyou.css" />
+
+  <!-- Load reusable navbar -->
+  <script type="module">
+    import { loadNavbar } from "../public/js/navbar.js";
+    window.addEventListener("DOMContentLoaded", loadNavbar);
+  </script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Thank You Card -->
+  <div class="thankyou-card bg-white shadow-md rounded p-10 text-center max-w-md">
+    <h1 class="thankyou-title">🎉 Thank You!</h1>
+    <p class="thankyou-message">
+      Your payment was successful and your booking is confirmed.
+    </p>
+    <p class="thankyou-subtext">
+      You will be redirected back to Trips shortly...
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="space-y-4">
+      <a href="trips.html" class="btn-back">⬅️ Back to Trips</a>
+      <a href="my-bookings.html" class="btn-bookings">📖 View My Bookings</a>
+    </div>
+  </div>
+
+  <script>
+    // Auto-redirect after 3 seconds
+    setTimeout(() => {
+      window.location.href = "trips.html";
+    }, 3000);
+  </script>
+</body>
+</html>
+<!-- Footer --> 
+<div id="footer"></div>

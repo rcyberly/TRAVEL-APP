@@ -1,0 +1,50 @@
+/* aboutus.css */
+
+/* General page styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+header h1 {
+  letter-spacing: 1px;
+}
+
+header p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Content section */
+section {
+  line-height: 1.6;
+}
+
+section p {
+  font-size: 1rem;
+  color: #374151; /* Tailwind gray-700 */
+}
+
+/* Navbar overrides */
+.navbar {
+  background-color: #2563eb; /* Tailwind blue-600 */
+  color: white;
+  padding: 1rem;
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.navbar a {
+  color: white;
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar a:hover {
+  color: #facc15; /* Tailwind yellow-400 */
+}

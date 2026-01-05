@@ -1,0 +1,62 @@
+/* my-bookings.css */
+
+/* General page styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+header h1 {
+  letter-spacing: 1px;
+}
+
+header p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Booking cards */
+#bookingsList .booking-card {
+  background-color: #f9fafb; /* gray-50 */
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#bookingsList .booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#bookingsList .booking-card h3 {
+  font-weight: 600;
+  color: #374151; /* gray-700 */
+}
+
+#bookingsList .booking-card p {
+  color: #6b7280; /* gray-500 */
+  margin-top: 0.25rem;
+}
+
+/* Status message */
+#bookingStatus {
+  font-weight: 500;
+  color: #2563eb; /* blue-600 */
+}
+
+/* Status labels */
+.status {
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+.status.pending {
+  color: #f59e0b; /* amber-500 */
+}
+.status.confirmed {
+  color: #10b981; /* emerald-500 */
+}
+.status.cancelled {
+  color: #ef4444; /* red-500 */
+}

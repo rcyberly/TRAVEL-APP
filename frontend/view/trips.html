@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trips - TravelProject</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/public/css/shared.css" />
+
+  <script type="module">
+    import { loadNavbar } from "/public/js/navbar.js";
+    window.addEventListener("DOMContentLoaded", loadNavbar);
+  </script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <div id="navbar"></div>
+
+  <header class="text-center py-12 bg-blue-700 text-white shadow-inner">
+    <h1 class="text-4xl font-extrabold tracking-tight">Explore Available Trips</h1>
+    <p class="mt-2 text-blue-100">Find the perfect getaway from our curated list</p>
+  </header>
+
+  <section class="max-w-6xl mx-auto w-full px-4 -mt-8">
+    <div class="bg-white p-4 rounded-xl shadow-lg border border-gray-100">
+      <input id="searchBar" type="text" 
+             placeholder="Search by destination or price (low, mid, high)..."
+             class="w-full border-2 border-gray-100 rounded-lg px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" />
+    </div>
+  </section>
+
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <section class="lg:col-span-2">
+      <div id="tripsList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="col-span-full py-20 text-center">
+            <div class="inline-block animate-spin rounded-full h-10 w-10 border-t-4 border-blue-600 mb-4"></div>
+            <p class="text-gray-500 font-medium italic">Loading adventures...</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="lg:col-span-1">
+      <section id="cartSection" class="bg-white shadow-xl rounded-2xl p-6 border border-gray-50 sticky top-24">
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-gray-800">
+          <span>🛒</span> Your Cart
+        </h2>
+        
+        <div id="cartItems" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+          </div>
+
+        <div class="mt-8 border-t pt-6">
+          <div class="flex justify-between text-xl font-black text-gray-900">
+            <span>Total:</span>
+            <span>₹<span id="cartTotal">0</span></span>
+          </div>
+          
+          <button id="checkoutBtn" class="mt-6 w-full bg-blue-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-blue-700 transform hover:scale-105 transition-all">
+            Proceed to Booking
+          </button>
+          <p id="cartStatus" class="mt-4 text-sm font-semibold text-center"></p>
+        </div>
+      </section>
+    </aside>
+
+  </main>
+
+  <footer class="bg-gray-900 text-gray-400 text-center py-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="text-white font-bold mb-2">TravelProject</p>
+      <p class="text-sm">&copy; 2026 TravelProject. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    let allTrips = []; // Store fetched trips for local searching
+
+    async function loadTrips() {
+      const container = document.getElementById("tripsList");
+      try {
+        const res = await fetch("/api/trips/public");
+        const result = await res.json();
+        
+        // Match the data structure from image_99e68c
+        allTrips = result.trips || []; 
+        renderTrips(allTrips);
+      } catch (err) {
+        container.innerHTML = `
+          <div class="col-span-full bg-red-50 text-red-600 p-8 rounded-xl text-center border border-red-100">
+            <p class="font-bold">⚠️ Connection Error</p>
+            <p class="text-sm">Could not connect to the trip server. Is the backend running?</p>
+          </div>`;
+      }
+    }
+
+    function renderTrips(trips) {
+      const container = document.getElementById("tripsList");
+      container.innerHTML = "";
+
+      if (trips.length === 0) {
+        container.innerHTML = "<p class='col-span-full text-center text-gray-400 py-20'>No trips matching your search.</p>";
+        return;
+      }
+
+      trips.forEach((trip) => {
+        const card = document.createElement("div");
+        card.className = "bg-white shadow-md rounded-2xl overflow-hidden border border-gray-100 hover:shadow-2xl transition-all group";
+        card.innerHTML = `
+          <div class="h-40 bg-gray-200 bg-cover bg-center" style="background-image: url('${trip.image || 'https://images.unsplash.com/photo-1500835595353-b0ad74783195?auto=format&fit=crop&w=800&q=80'}')"></div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors">${trip.title}</h3>
+            <p class="text-sm text-blue-600 font-bold uppercase tracking-widest mt-1">${trip.destination}</p>
+            <p class="text-gray-500 text-sm mt-3 line-clamp-2">${trip.description}</p>
+            <div class="mt-6 flex justify-between items-center">
+              <span class="text-2xl font-black text-gray-900">₹${trip.price}</span>
+              <button class="bg-blue-600 text-white px-5 py-2 rounded-lg font-bold hover:bg-blue-700 shadow-md transition"
+                      onclick="addToCart(${trip.id}, ${trip.price}, '${trip.title}')">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // --- Search Bar Functionality ---
+    document.getElementById("searchBar").addEventListener("input", (e) => {
+      const query = e.target.value.toLowerCase();
+      
+      const filtered = allTrips.filter(t => {
+        const matchText = t.title.toLowerCase().includes(query) || t.destination.toLowerCase().includes(query);
+        
+        // Basic Price Category Filtering
+        let matchPrice = true;
+        if(query === "low") matchPrice = t.price < 5000;
+        if(query === "mid") matchPrice = t.price >= 5000 && t.price <= 15000;
+        if(query === "high") matchPrice = t.price > 15000;
+
+        return matchText || (query.length > 2 && matchPrice);
+      });
+
+      renderTrips(filtered);
+    });
+
+    // --- Cart & Redirect Logic ---
+    function addToCart(tripId, price, title) {
+      let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const existing = cart.find((item) => item.tripId === tripId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ tripId, title, price, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const container = document.getElementById("cartItems");
+      container.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 opacity-30">
+            <p class="text-5xl mb-2">👜</p>
+            <p class="text-gray-600 font-medium">Your cart is empty.</p>
+          </div>`;
+      } else {
+        cart.forEach((item) => {
+          total += item.price * item.quantity;
+          const div = document.createElement("div");
+          div.className = "flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100";
+          div.innerHTML = `
+            <div class="flex flex-col">
+                <span class="font-bold text-gray-800 text-sm">${item.title}</span>
+                <span class="text-xs text-gray-500">Qty: ${item.quantity}</span>
+            </div>
+            <span class="font-black text-gray-900">₹${item.price * item.quantity}</span>
+          `;
+          container.appendChild(div);
+        });
+      }
+      document.getElementById("cartTotal").textContent = total;
+    }
+
+    // --- Authentication & Checkout Redirect ---
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const token = localStorage.getItem("token"); // Check for JWT/Login token
+
+      if (cart.length === 0) {
+        alert("Please add a trip to your cart first!");
+        return;
+      }
+
+      // Check if user is logged in
+      if (!token) {
+        alert("You must be registered to book a trip. Redirecting to registration...");
+        window.location.href = "/view/register.html"; // Redirection as requested
+        return;
+      }
+
+      // Proceed if logged in
+      document.getElementById("cartStatus").className = "mt-4 text-sm font-bold text-center text-green-600";
+      document.getElementById("cartStatus").textContent = "🚀 Booking request sent successfully!";
+      localStorage.removeItem("cart");
+      setTimeout(() => renderCart(), 2000);
+    });
+
+    loadTrips();
+    renderCart();
+  </script>
+</body>
+</html>

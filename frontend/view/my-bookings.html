@@ -1,0 +1,46 @@
+<!-- Navbar -->
+<div id="navbar"></div>
+<!-- frontend/views/my-bookings.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bookings - TravelProject</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../public/css/my-bookings.css" />
+
+  <!-- Load reusable navbar -->
+  <script type="module">
+    import { loadNavbar } from "../public/js/navbar.js";
+    window.addEventListener("DOMContentLoaded", loadNavbar);
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navbar -->
+  <div id="navbar"></div>
+
+  <!-- Page Heading -->
+  <header class="text-center py-6 bg-blue-600 text-white shadow">
+    <h1 class="text-3xl font-bold">My Bookings</h1>
+  </header>
+
+  <!-- Bookings List -->
+  <section id="bookingsList" class="max-w-4xl mx-auto space-y-4 px-4 mt-6">
+    <!-- Dynamic bookings injected by my-bookings.js -->
+  </section>
+
+  <!-- Status Message -->
+  <p id="bookingStatus" class="mt-4 text-center text-sm"></p>
+
+  <!-- Scripts -->
+  <script type="module" src="../public/js/my-bookings.js"></script>
+</body>
+</html>
+<!-- Footer --> 
+<div id="footer"></div>

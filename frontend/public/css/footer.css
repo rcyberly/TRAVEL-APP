@@ -1,0 +1,14 @@
+/* footer.css or inside global style.css */
+
+footer {
+  background-color: #2563eb; /* Tailwind blue-600 */
+  color: white;
+}
+
+footer a {
+  transition: color 0.2s ease-in-out;
+}
+
+footer a:hover {
+  color: #facc15; /* Tailwind yellow-400 */
+}

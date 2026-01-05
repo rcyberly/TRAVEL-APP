@@ -1,0 +1,123 @@
+/* vendor-dashboard.css - Page-specific styles */
+
+/* General page styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f4f6; /* gray-100 */
+}
+
+/* Header */
+header h1 {
+  letter-spacing: 1px;
+}
+
+header p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Form inputs (override Tailwind defaults for trip form) */
+#tripForm input,
+#tripForm textarea {
+  border: 1px solid #d1d5db; /* gray-300 */
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  width: 100%;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#tripForm input:focus,
+#tripForm textarea:focus {
+  outline: none;
+  border-color: #16a34a; /* green-600 */
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.3);
+}
+
+/* Create Trip button */
+#tripForm button {
+  background-color: #16a34a; /* green-600 */
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+#tripForm button:hover {
+  background-color: #15803d; /* green-700 */
+  transform: scale(1.05);
+}
+
+/* Vendor Trips Table */
+#vendorTripsTable {
+  border: 1px solid #e5e7eb; /* gray-200 */
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#vendorTripsTable th {
+  background-color: #f9fafb; /* gray-50 */
+  font-weight: 600;
+  color: #374151; /* gray-700 */
+  padding: 0.5rem;
+}
+
+#vendorTripsTable td {
+  color: #4b5563; /* gray-600 */
+  padding: 0.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* Trip image */
+#vendorTripsTable img {
+  border-radius: 0.25rem;
+  max-height: 64px;
+}
+
+/* Delete button */
+#vendorTripsTable button {
+  background-color: #dc2626; /* red-600 */
+  color: white;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+#vendorTripsTable button:hover {
+  background-color: #b91c1c; /* red-700 */
+}
+
+/* Bookings Overview cards */
+#vendorBookings .booking-card {
+  background-color: #f9fafb; /* gray-50 */
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  margin-bottom: 1rem;
+}
+
+#vendorBookings .booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#vendorBookings .booking-card h3 {
+  font-weight: 600;
+  color: #374151; /* gray-700 */
+}
+
+#vendorBookings .booking-card p {
+  color: #6b7280; /* gray-500 */
+  margin-top: 0.25rem;
+}
+
+/* Message box */
+#messageBox {
+  font-weight: 500;
+  margin-top: 0.5rem;
+  text-align: center;
+}
